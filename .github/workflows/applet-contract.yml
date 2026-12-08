@@ -68,7 +68,13 @@ jobs:
       - name: Build jcardsim
         run: |
           git clone --depth 1 https://github.com/martinpaljak/oracle_javacard_sdks.git sdks
-          git clone --depth 1 https://github.com/licel/jcardsim.git jcardsim
+          # Pinned: jcardsim master moved to a JDK 11 build on 2026-11-21 (#227),
+          # and javac 8 refuses "-target 11", which broke this job from the 23 Nov
+          # run on. This is the last master commit before that change.
+          git init -q jcardsim
+          git -C jcardsim fetch -q --depth 1 https://github.com/licel/jcardsim.git \
+            9bfc80e60eb91221829d91517d428f928234734f
+          git -C jcardsim checkout -q FETCH_HEAD
           # jcardsim's pom installs Oracle's api_classic.jar during the initialize
           # phase, but maven resolves a project's dependencies before running the
           # lifecycle, so the build depends on a side effect of itself. That is
