@@ -74,7 +74,10 @@ jobs:
 
   module:
     name: The kernel module still compiles
-    runs-on: ubuntu-latest
+    # Pinned: on ubuntu-26.04 (ubuntu-latest on 2026-12-08) the UML build of
+    # 6.12.48 stops at arch/um/drivers/cow_user.c, "implicit declaration of
+    # function 'strrchr'". The cache hid that until it expired.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out the rig
         uses: actions/checkout@v7
