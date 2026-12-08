@@ -46,19 +46,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the rig
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # One check reads the app's own ST7789 driver, to catch the driver and the
       # decoder drifting apart on MADCTL. Without the app it skips rather than
       # passes quietly.
       - name: Check out the wallet
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: bitsagarob/doomsigner
           ref: ${{ inputs.app_ref || 'dev' }}
           path: app
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the rig
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build tools
         run: |
@@ -91,7 +91,7 @@ jobs:
       # against a cached tree takes about two seconds.
       - name: Restore the built kernel tree
         id: kernel-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/kernel/linux-${{ env.KERNEL }}
           key: uml-built-${{ env.KERNEL }}-${{ hashFiles('tests/display-rig/uml.config') }}

@@ -33,17 +33,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the rig
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check out the wallet
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: bitsagarob/doomsigner
           ref: ${{ inputs.app_ref || 'dev' }}
           path: app
 
       - name: Check out the applet
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: bitsagarob/Seedkeeper-Applet
           ref: ${{ inputs.applet_ref || 'musig2-nonce-vault' }}
@@ -52,12 +52,12 @@ jobs:
       # jCardSim needs a JDK 8 to build and to run the applet against, because
       # JavaCard targets that bytecode level.
       - name: JDK 8
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '8'
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 

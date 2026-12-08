@@ -15,11 +15,11 @@ jobs:
   python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # The DOOM display driver is transcribed from SeedSigner's own ST7789.py.
       # Checking it out lets the conformance tests run instead of skipping.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: SeedSigner/seedsigner
           ref: "0.8.7"
@@ -27,13 +27,13 @@ jobs:
 
       # A second, independent description of the same hardware, so the
       # generator can be checked against both.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: 3rdIteration/seedsigner
           ref: dev
           path: seedsigner-fork
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -49,16 +49,16 @@ jobs:
   doom:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ozkl/doomgeneric
           path: doomgeneric-src
 
       # The panel config is generated from SeedSigner's driver, so the build
       # needs a checkout of it.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: SeedSigner/seedsigner
           ref: "0.8.7"
@@ -90,15 +90,15 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: SeedSigner/seedsigner
           ref: dev
           path: seedsigner-app
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
