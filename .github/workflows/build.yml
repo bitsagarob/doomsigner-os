@@ -49,7 +49,10 @@ on:
 jobs:
   build:
     name: Build ${{ matrix.config }}
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-26.04 (ubuntu-latest on 2026-12-08) has no installable
+    # qemu-user-static and no qemu-arm-static binary, which the image check
+    # below needs.
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     strategy:
