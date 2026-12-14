@@ -18,7 +18,7 @@ BR2_TARGET_GENERIC_ROOT_PASSWD="seedsigner"
 # same value back via this arg -- keep both in sync.
 BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="seedsigner"
 BR2_ROOTFS_OVERLAY="../rootfs-overlay/ ../rootfs-overlay-dev/"
-BR2_ROOTFS_POST_BUILD_SCRIPT="../pi0-dev/board/post-build.sh"
+BR2_ROOTFS_POST_BUILD_SCRIPT="../pi0-dev/board/post-build.sh ../build-handwriting-library.sh"
 BR2_ROOTFS_POST_IMAGE_SCRIPT="../pi0-dev/board/post-image-seedsigner.sh"
 BR2_LINUX_KERNEL=y
 BR2_LINUX_KERNEL_CUSTOM_TARBALL=y
