@@ -309,6 +309,14 @@ check_target_rootfs() {
     failed=1
   fi
 
+  # The handwritten seed reader has no other implementation of its C library: without it the
+  # photo is taken and every reading fails. build-handwriting-library.sh, a post-build step of
+  # every board, fails the build first; this catches a board whose defconfig lost that step.
+  if [ ! -f "${target}/opt/src/seedsigner/helpers/handwriting/native/libhandwriting.so" ]; then
+    echo "ERROR: libhandwriting.so is not in the target rootfs; the handwritten seed reader cannot read"
+    failed=1
+  fi
+
   # Without its WAD, DOOM exits at once and start.sh runs the wallet, so a missing WAD
   # boots fine and nobody notices.
   if grep -q '^BR2_PACKAGE_DOOMGENERIC=y' "${1}/.config"; then
@@ -325,7 +333,7 @@ check_target_rootfs() {
     exit 1
   fi
 
-  echo "check_target_rootfs: pydnssec_prover, libsecp256k1, libcrypto, the boot game, the panel default and any DOOM files are all present"
+  echo "check_target_rootfs: pydnssec_prover, libsecp256k1, libcrypto, the boot game, the panel default, the handwriting library and any DOOM files are all present"
 }
 
 build_image() {
